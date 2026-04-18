@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CarbonZero | Bioluminescent Carbon Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#69f6b8",
+                        "on-error": "#490006",
+                        "outline-variant": "#40485d",
+                        "background": "#060e20",
+                        "error-dim": "#d7383b",
+                        "tertiary-fixed-dim": "#aaead0",
+                        "on-tertiary-container": "#22614d",
+                        "secondary-fixed-dim": "#57edb1",
+                        "surface-tint": "#69f6b8",
+                        "tertiary-dim": "#9ddcc2",
+                        "surface-container-high": "#141f38",
+                        "surface-container-highest": "#192540",
+                        "on-secondary-container": "#e0ffec",
+                        "on-primary-fixed": "#00452d",
+                        "surface-variant": "#192540",
+                        "surface-bright": "#1f2b49",
+                        "primary-container": "#06b77f",
+                        "on-secondary-fixed-variant": "#006948",
+                        "tertiary-container": "#b8f9de",
+                        "on-error-container": "#ffa8a3",
+                        "outline": "#6d758c",
+                        "on-tertiary-fixed-variant": "#2e6b57",
+                        "error-container": "#9f0519",
+                        "surface-dim": "#060e20",
+                        "on-tertiary-fixed": "#074e3b",
+                        "secondary-dim": "#57edb1",
+                        "primary-dim": "#58e7ab",
+                        "inverse-primary": "#006d4a",
+                        "error": "#ff716c",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-container": "#006c4b",
+                        "primary-fixed-dim": "#58e7ab",
+                        "tertiary-fixed": "#b8f9de",
+                        "surface-container-lowest": "#000000",
+                        "tertiary": "#e7fff3",
+                        "on-primary": "#005a3c",
+                        "inverse-on-surface": "#4d556b",
+                        "surface-container": "#0f1930",
+                        "on-primary-container": "#002919",
+                        "on-secondary-fixed": "#004931",
+                        "surface-container-low": "#091328",
+                        "on-primary-fixed-variant": "#006544",
+                        "inverse-surface": "#faf8ff",
+                        "on-secondary": "#005e40",
+                        "on-surface": "#dee5ff",
+                        "surface": "#060e20",
+                        "secondary-fixed": "#68fcbf",
+                        "on-tertiary": "#2c6a55",
+                        "on-background": "#dee5ff",
+                        "secondary": "#68fcbf",
+                        "primary-fixed": "#69f6b8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #060e20; color: #dee5ff; }
+        .glass-card {
+            background: rgba(20, 31, 56, 0.5);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(109, 117, 140, 0.1);
+        }
+        .biolume-glow {
+            box-shadow: 0 0 20px rgba(105, 246, 184, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-blob {
+            position: fixed;
+            filter: blur(100px);
+            z-index: -1;
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden min-h-screen">
+<!-- Atmospheric Blobs -->
+<div class="bg-blob bg-primary w-[500px] h-[500px] -top-48 -left-48"></div>
+<div class="bg-blob bg-secondary-container w-[600px] h-[600px] -bottom-48 -right-48"></div>
+<!-- Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-[#060e20]/80 backdrop-blur-xl bg-gradient-to-b from-[#091328] to-transparent shadow-[0_20px_40px_rgba(6,14,32,0.4)]">
+<div class="text-2xl font-bold tracking-tighter text-primary">CarbonZero</div>
+<div class="hidden md:flex gap-8 items-center font-semibold">
+<a class="text-slate-400 hover:text-primary transition-colors" href="rewards.html">Marketplace</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Governance</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="calculator.html">Impact</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 text-primary text-sm font-bold tracking-tight">2,450 COIN</div>
+<div class="text-xs font-bold text-slate-500 uppercase tracking-widest">LVL 12</div>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<div class="w-10 h-10 rounded-full border-2 border-primary/30 overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a digital avatar with soft bioluminescent facial markings and sleek futuristic apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPCmg-p4FSOaIDhRSrSHzZTRMQ1dcfZ5uiO9cDW2IrtljWNfoEOaCCy7yqXrLY8TyZTCnz59KkfEMKx0QGMrhi9yl8dkUJ-8p9gB9HtnShr2FenIaZbrYG2X5-IDFqMHkAIX35RdD-0V2v7Ur6NyTYa0pApQuUmNx7Ajd3vRG_Hzj3CMK0Igr29zU-lHKO3-Xu6k1wGs7KUywaHAd0xoNaZ-zI072WYBacC-Dy0OJqX2pHBGT6CKnIMJ54aw1flXHCgCpO0xoM4LH0"/>
+</div>
+</div>
+</nav>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-0 h-full hidden lg:flex flex-col py-10 w-72 bg-[#091328]/90 backdrop-blur-2xl shadow-[10px_0_30px_rgba(0,0,0,0.5)] z-40">
+<div class="px-8 mb-12">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-sm" data-icon="eco" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<span class="font-black text-primary text-xl">NetZero Corp</span>
+</div>
+<span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold ml-12">Enterprise Tier</span>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-4 text-slate-500 px-8 py-3 hover:text-primary-dim hover:translate-x-1 transition-all duration-200 uppercase text-xs font-bold tracking-wide" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-4 text-slate-500 px-8 py-3 hover:text-primary-dim hover:translate-x-1 transition-all duration-200 uppercase text-xs font-bold tracking-wide" href="rewards.html">
+<span class="material-symbols-outlined" data-icon="eco">eco</span> Carbon Credits
+            </a>
+<a class="flex items-center gap-4 text-slate-500 px-8 py-3 hover:text-primary-dim hover:translate-x-1 transition-all duration-200 uppercase text-xs font-bold tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span> Team Analytics
+            </a>
+<a class="flex items-center gap-4 text-slate-500 px-8 py-3 hover:text-primary-dim hover:translate-x-1 transition-all duration-200 uppercase text-xs font-bold tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="Analytics">analytics</span> Offset Strategy
+            </a>
+<a class="flex items-center gap-4 text-slate-500 px-8 py-3 hover:text-primary-dim hover:translate-x-1 transition-all duration-200 uppercase text-xs font-bold tracking-wide" href="profile.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Settings
+            </a>
+</div>
+<div class="px-8 mt-auto">
+<button class="w-full bg-primary text-on-primary rounded-full py-4 font-bold biolume-glow hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span> New Audit
+            </button>
+<div class="mt-8 flex items-center gap-4 text-slate-500 hover:text-primary cursor-pointer transition-colors uppercase text-xs font-bold tracking-widest">
+<span class="material-symbols-outlined" data-icon="help">help</span> Help Center
+            </div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-32 pb-20 px-6 lg:ml-80 lg:mr-8 transition-all">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12">
+<h1 class="text-4xl md:text-5xl font-bold tracking-tighter text-on-surface mb-4">Emissions <span class="text-primary">Calculator</span></h1>
+<p class="text-on-surface-variant max-w-xl text-lg font-light leading-relaxed">Quantify your environmental footprint using our bio-digital algorithm. Every detail matters for a net-zero future.</p>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-surface-container-highest rounded-full mb-16 relative overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary w-2/3 shadow-[0_0_15px_rgba(105,246,184,0.6)]"></div>
+<div class="flex justify-between mt-6">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold biolume-glow">1</div>
+<span class="mt-2 text-xs font-bold tracking-widest uppercase text-primary">Travel</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold biolume-glow">2</div>
+<span class="mt-2 text-xs font-bold tracking-widest uppercase text-primary">Energy</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-slate-500 flex items-center justify-center font-bold">3</div>
+<span class="mt-2 text-xs font-bold tracking-widest uppercase text-slate-500">Lifestyle</span>
+</div>
+<div class="flex flex-col items-center opacity-40">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-slate-500 flex items-center justify-center font-bold">4</div>
+<span class="mt-2 text-xs font-bold tracking-widest uppercase text-slate-500">Report</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Calculator Inputs -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Energy Consumption Card -->
+<section class="glass-card rounded-xl p-8 transition-all hover:border-primary/20 group">
+<div class="flex items-center gap-4 mb-8">
+<div class="p-3 bg-primary/10 rounded-xl text-primary">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h3 class="text-xl font-bold tracking-tight text-on-surface">Energy Consumption</h3>
+<p class="text-sm text-slate-500">Analyze your home and workspace utility usage.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-400">Monthly Electricity (kWh)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-on-surface p-4 transition-all outline-none" placeholder="450" type="number"/>
+<div class="absolute right-4 top-4 text-primary font-bold">kWh</div>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-400">Heating Source</label>
+<select class="w-full bg-surface-container-low border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-on-surface p-4 transition-all outline-none appearance-none">
+<option>Natural Gas</option>
+<option>Biomass</option>
+<option>Geothermal</option>
+<option>Electric Heat Pump</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Lifestyle & Waste Card -->
+<section class="glass-card rounded-xl p-8 transition-all hover:border-primary/20 group">
+<div class="flex items-center gap-4 mb-8">
+<div class="p-3 bg-secondary-container/20 rounded-xl text-secondary">
+<span class="material-symbols-outlined" data-icon="recycling">recycling</span>
+</div>
+<div>
+<h3 class="text-xl font-bold tracking-tight text-on-surface">Waste &amp; Diet</h3>
+<p class="text-sm text-slate-500">How your daily choices impact the biosphere.</p>
+</div>
+</div>
+<div class="space-y-10">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-xs font-bold uppercase tracking-widest text-slate-400">Dietary Pattern</label>
+<span class="text-primary text-xs font-bold px-2 py-1 bg-primary/10 rounded">LOW IMPACT</span>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-6 py-3 rounded-full border-2 border-primary bg-primary/20 text-primary font-bold text-sm whitespace-nowrap">Plant-Based</button>
+<button class="px-6 py-3 rounded-full border-2 border-outline-variant text-slate-500 font-bold text-sm whitespace-nowrap hover:border-primary/40">Vegetarian</button>
+<button class="px-6 py-3 rounded-full border-2 border-outline-variant text-slate-500 font-bold text-sm whitespace-nowrap hover:border-primary/40">Pescatarian</button>
+<button class="px-6 py-3 rounded-full border-2 border-outline-variant text-slate-500 font-bold text-sm whitespace-nowrap hover:border-primary/40">Omnivore</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-400">Waste Recycled %</label>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<div class="flex justify-between text-[10px] font-bold text-slate-500">
+<span>0%</span>
+<span>50%</span>
+<span>100%</span>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-400">Average Water Use</label>
+<div class="flex items-center gap-4">
+<div class="flex-grow bg-surface-container-low border-b-2 border-outline-variant p-4 text-on-surface">Standard Household</div>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="info">info</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Navigation Actions -->
+<div class="flex justify-between items-center pt-8">
+<button class="px-8 py-4 text-slate-400 font-bold tracking-widest uppercase text-xs hover:text-on-surface transition-colors">Previous Step</button>
+<button class="px-10 py-4 bg-primary text-on-primary rounded-full font-bold biolume-glow hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                            Next Stage <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Eco-Impact Side-Card -->
+<div class="lg:col-span-4 sticky top-32">
+<div class="glass-card rounded-xl overflow-hidden shadow-2xl">
+<div class="relative h-48">
+<img alt="Bioluminescent forest" class="w-full h-full object-cover opacity-60" data-alt="vibrant bioluminescent rainforest at night with glowing emerald moss, ethereal spores floating in the air, and deep neon green light filtering through ancient leaves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDITUMpZ0PRmbnRccwBhrVykKMX2rehaKRJkxioIquf0JM8scTDY7BwKWzDduJZud6RawyY8UA1Q7yeLAuAsKVNvF7lmn-wKLTGMu4c3Ojv2QDiLuRdQj4OJW85BGvXiIgO_lMYXcTkgbis8acrQQDw-a4sdnJAReJpvEfG9W5dCeDMORBYey4JsXKPi318t5s9vPpVkyrU0gFW7urS3uHgUV2-qREkXxv4nSIPdf9Ll2vhQR5JGkSgkNAgMXIUpG-JZl7ON3NLgj__"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#141f38] to-transparent"></div>
+<div class="absolute bottom-6 left-8">
+<div class="text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-1">Impact Forecast</div>
+<h4 class="text-2xl font-bold text-on-surface">Your Eco-Impact</h4>
+</div>
+</div>
+<div class="p-8 space-y-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="park" style="font-variation-settings: 'FILL' 1;">park</span>
+</div>
+<div>
+<div class="text-2xl font-bold text-primary">12.4</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Trees Saved / Year</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-primary text-xs font-bold">+15%</span>
+<span class="text-[10px] font-medium text-slate-600">vs. last month</span>
+</div>
+</div>
+<div class="h-[1px] bg-outline-variant/20"></div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Carbon Neutrality</span>
+<span class="text-lg font-bold text-on-surface">68%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[68%]"></div>
+</div>
+<p class="text-[11px] text-slate-500 leading-relaxed">By switching to a plant-based diet, you've reduced your footprint by 2.1 tons of CO2e annually.</p>
+</div>
+<button class="w-full py-4 border border-primary/30 rounded-full text-primary font-bold text-sm uppercase tracking-widest hover:bg-primary/5 transition-all">
+                                View Full Dashboard
+                            </button>
+</div>
+</div>
+<!-- Micro-stat card -->
+<div class="mt-6 glass-card rounded-xl p-6 flex items-center gap-4 border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="tips_and_updates">tips_and_updates</span>
+<div>
+<p class="text-xs font-bold text-on-surface tracking-tight">Strategy Tip</p>
+<p class="text-[10px] text-slate-500">Upgrading to a smart thermostat could save you 450 COINs this quarter.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 bg-[#060e20] bg-gradient-to-t from-[#091328] to-transparent pt-20 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col gap-2">
+<div class="text-xl font-bold tracking-tighter text-primary">CarbonZero</div>
+<p class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400">© 2024 CarbonZero Protocol. Built for the Bio-Digital Era.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Privacy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Terms</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Whitepaper</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 hover:text-primary transition-colors hover:underline underline-offset-4" href="#">API</a>
+</div>
+</div>
+</footer>
+</body></html>

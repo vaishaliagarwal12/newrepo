@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CarbonZero | Rewards Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#69f6b8",
+                    "on-error": "#490006",
+                    "outline-variant": "#40485d",
+                    "background": "#060e20",
+                    "error-dim": "#d7383b",
+                    "tertiary-fixed-dim": "#aaead0",
+                    "on-tertiary-container": "#22614d",
+                    "secondary-fixed-dim": "#57edb1",
+                    "surface-tint": "#69f6b8",
+                    "tertiary-dim": "#9ddcc2",
+                    "surface-container-high": "#141f38",
+                    "surface-container-highest": "#192540",
+                    "on-secondary-container": "#e0ffec",
+                    "on-primary-fixed": "#00452d",
+                    "surface-variant": "#192540",
+                    "surface-bright": "#1f2b49",
+                    "primary-container": "#06b77f",
+                    "on-secondary-fixed-variant": "#006948",
+                    "tertiary-container": "#b8f9de",
+                    "on-error-container": "#ffa8a3",
+                    "outline": "#6d758c",
+                    "on-tertiary-fixed-variant": "#2e6b57",
+                    "error-container": "#9f0519",
+                    "surface-dim": "#060e20",
+                    "on-tertiary-fixed": "#074e3b",
+                    "secondary-dim": "#57edb1",
+                    "primary-dim": "#58e7ab",
+                    "inverse-primary": "#006d4a",
+                    "error": "#ff716c",
+                    "on-surface-variant": "#a3aac4",
+                    "secondary-container": "#006c4b",
+                    "primary-fixed-dim": "#58e7ab",
+                    "tertiary-fixed": "#b8f9de",
+                    "surface-container-lowest": "#000000",
+                    "tertiary": "#e7fff3",
+                    "on-primary": "#005a3c",
+                    "inverse-on-surface": "#4d556b",
+                    "surface-container": "#0f1930",
+                    "on-primary-container": "#002919",
+                    "on-secondary-fixed": "#004931",
+                    "surface-container-low": "#091328",
+                    "on-primary-fixed-variant": "#006544",
+                    "inverse-surface": "#faf8ff",
+                    "on-secondary": "#005e40",
+                    "on-surface": "#dee5ff",
+                    "surface": "#060e20",
+                    "secondary-fixed": "#68fcbf",
+                    "on-tertiary": "#2c6a55",
+                    "on-background": "#dee5ff",
+                    "secondary": "#68fcbf",
+                    "primary-fixed": "#69f6b8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(20, 31, 56, 0.5);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(105, 246, 184, 0.1);
+        }
+        .bio-blob {
+            filter: blur(80px);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary min-h-screen overflow-x-hidden">
+<!-- Fluid Background Blobs -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary-container/10 rounded-full bio-blob"></div>
+<div class="absolute bottom-[10%] left-[-5%] w-[600px] h-[600px] bg-secondary-container/10 rounded-full bio-blob"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-[#060e20]/80 backdrop-blur-xl bg-gradient-to-b from-[#091328] to-transparent shadow-[0_20px_40px_rgba(6,14,32,0.4)]">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-bold tracking-tighter text-emerald-400 font-headline">CarbonZero</span>
+<div class="hidden md:flex gap-8">
+<a class="text-slate-400 hover:text-emerald-300 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight font-semibold" href="#">Marketplace</a>
+<a class="text-slate-400 hover:text-emerald-300 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight font-semibold" href="#">Governance</a>
+<a class="text-slate-400 hover:text-emerald-300 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight font-semibold" href="#">Impact</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-end">
+<span class="text-emerald-400 font-['Plus_Jakarta_Sans'] tracking-tight font-semibold">2,450 COIN</span>
+<span class="text-xs text-slate-500 font-bold uppercase tracking-widest">LVL 12</span>
+</div>
+<div class="p-2 rounded-full hover:bg-emerald-400/10 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-on-surface" data-icon="notifications">notifications</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="User avatar with bioluminescent glow, neon accents on face and hair against a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxUCm-hhCRnn6PTxkzBrkiPEAqGZ2JhLUxeYdZt_Z1cymzJSnGvtHjjF6S1QUOg9olVe96_o4TchjBz6WHoLiYLy2QkcEVFkKbW3koMzKRATOO7r_S80UZg2vA5AxlksP5B3LTFR0m3rgR2WwNtQxUdyePZg-X36g0fxVr6weOhIwkhPWWBr7lDx7Wl8PCpD8MBAD_QxPkbto9C2WbaTZk9EKppJpXQ_y2a7AxeI2ES0Ol9prusHUTZmElnThiTFTt9VpE5BBPRcK7"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col py-10 bg-[#091328]/90 backdrop-blur-2xl shadow-[10px_0_30px_rgba(0,0,0,0.5)] w-72 z-40">
+<div class="px-8 mb-12">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-sm" data-icon="eco">eco</span>
+</div>
+<span class="text-xl font-black text-emerald-400 font-headline">NetZero Corp</span>
+</div>
+<span class="text-xs font-bold tracking-widest uppercase text-slate-500">Enterprise Tier</span>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 text-slate-500 px-6 py-3 font-['Plus_Jakarta_Sans'] text-sm tracking-wide uppercase font-bold hover:text-emerald-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 bg-emerald-500/10 text-emerald-400 rounded-full mx-4 px-6 py-3 shadow-[inset_0_0_12px_rgba(105,246,184,0.2)] font-['Plus_Jakarta_Sans'] text-sm tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span>Carbon Credits</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 px-6 py-3 font-['Plus_Jakarta_Sans'] text-sm tracking-wide uppercase font-bold hover:text-emerald-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Team Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 px-6 py-3 font-['Plus_Jakarta_Sans'] text-sm tracking-wide uppercase font-bold hover:text-emerald-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="Analytics">analytics</span>
+<span>Offset Strategy</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 px-6 py-3 font-['Plus_Jakarta_Sans'] text-sm tracking-wide uppercase font-bold hover:text-emerald-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-bold shadow-[0_0_20px_rgba(105,246,184,0.4)] active:scale-95 transition-all">
+                New Audit
+            </button>
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<a class="flex items-center gap-4 text-slate-500 px-2 py-2 font-['Plus_Jakarta_Sans'] text-xs tracking-wide uppercase font-bold hover:text-emerald-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help Center</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-72 pt-32 pb-20 px-8 max-w-7xl mx-auto">
+<!-- Hero: Balance & Status -->
+<section class="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<div class="lg:col-span-7 glass-card rounded-xl p-10 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[80px] group-hover:bg-primary/20 transition-all duration-700"></div>
+<div>
+<h2 class="text-sm font-bold uppercase tracking-[0.2em] text-primary/80 mb-2">Current Balance</h2>
+<div class="flex items-baseline gap-4">
+<span class="text-7xl font-bold tracking-tighter text-on-surface">14,250</span>
+<span class="text-2xl font-semibold text-emerald-400">PlanetCoins</span>
+</div>
+</div>
+<div class="mt-12 flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold shadow-[0_0_30px_rgba(105,246,184,0.3)] hover:shadow-[0_0_40px_rgba(105,246,184,0.5)] transition-all active:scale-95">
+                        Redeem Rewards
+                    </button>
+<button class="bg-surface-variant text-primary px-8 py-3 rounded-full font-bold hover:bg-surface-bright transition-all">
+                        Transaction History
+                    </button>
+</div>
+</div>
+<div class="lg:col-span-5 glass-card rounded-xl p-10 flex flex-col justify-center border-l-4 border-l-primary/30">
+<div class="flex justify-between items-center mb-6">
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Current Rank</span>
+<div class="flex items-center gap-3">
+<span class="text-3xl font-bold text-on-surface">Guardian</span>
+<span class="px-3 py-1 bg-primary/20 text-primary text-xs font-black rounded-full border border-primary/30">LVL 12</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-full bg-surface-bright flex items-center justify-center shadow-[inset_0_0_15px_rgba(105,246,184,0.2)]">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+<span>XP Progress</span>
+<span>8,450 / 10,000 XP</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-emerald-600 to-primary w-[84.5%] rounded-full shadow-[0_0_15px_rgba(105,246,184,0.4)]"></div>
+</div>
+<p class="text-sm text-slate-500 italic mt-4">1,550 XP until you reach 'Sentinel' rank</p>
+</div>
+</div>
+</section>
+<!-- Marketplace Bento Grid -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="text-3xl font-bold tracking-tight text-on-surface">Curated Offers</h3>
+<p class="text-slate-500 mt-2">Exclusive redemptions for top-tier Guardians.</p>
+</div>
+<a class="text-primary font-bold text-sm uppercase tracking-widest hover:underline underline-offset-8 transition-all" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:translate-y-[-8px] transition-all duration-300">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Dense lush reforestation project with young saplings stretching toward sunlight in a misty tropical morning forest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxDT6IKtq_z2BL6YgRyvSFb1tIqCQfNfQPcPTdRYC3ofni6yZiKQGMLwg9kbgPrW33z6IYPrfMsf94H0k4Ih4O5FPVLT8FGio1Z6Gk4TblihB6URK3ig_0C4Do_5Y_eGu4ta8MpmH4Mtm1SqkrKHKLohu2i2Ex27p3nDXiJKMckqYYUSdz41SKnB2N16rKNJgeUsAQ0PB0XEl9oK1wfoXRQ_-dD2SUH8QjfmOU7YO9rCQrrP0NPF6-t0_rlEbigAXS9adZXn8_TcTt"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary text-[10px] font-black px-3 py-1 rounded-full shadow-[0_0_15px_rgba(105,246,184,0.6)] uppercase tracking-widest">Trending</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-xl font-bold text-on-surface">Tree Planting Kit</h4>
+<span class="text-emerald-400 font-bold">2,500 🪙</span>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">A complete regenerative kit including 10 endemic saplings, nutrient soil, and GPS tracking tags for your impact.</p>
+<button class="w-full py-3 rounded-full border border-primary/20 text-primary font-bold hover:bg-primary hover:text-on-primary transition-all active:scale-95">Redeem Now</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:translate-y-[-8px] transition-all duration-300">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern sleek solar panels array in a desert landscape reflecting a deep blue twilight sky with golden horizons" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_XStXhBHVzuQEg9To-TeRUJHlVIifTPDXlg8kmBxEipkzY-UfdeW_b18fo6-7ZgOvQgNVS85lceCvWAtcoW-e_OjyTSChxSrEtS3Xk4ZVNJk_aIYdi6DBtiNvyRvBdFiK1pSR7BfCRZJqI7MbLiv2qg79CvpUsdilwgM0avL2aE3GpQDTlTOuW_RJ-claLvrruMiiPsOKWm_0gZbWihIQZJj9WAwyJx7iWtKo8WpaKlxGRYGQt4A8S6gdohgO5n6YDpb0Rh2ZtK-Q"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary text-[10px] font-black px-3 py-1 rounded-full shadow-[0_0_15px_rgba(105,246,184,0.6)] uppercase tracking-widest">Trending</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-xl font-bold text-on-surface">Solar Power Hub</h4>
+<span class="text-emerald-400 font-bold">8,000 🪙</span>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">High-efficiency portable solar generator for off-grid operations. Perfect for digital nomads committed to zero emissions.</p>
+<button class="w-full py-3 rounded-full border border-primary/20 text-primary font-bold hover:bg-primary hover:text-on-primary transition-all active:scale-95">Redeem Now</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card rounded-xl p-8 flex flex-col justify-center items-center text-center border-dashed border-2 border-primary/20 group hover:border-primary/50 transition-colors">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="card_giftcard">card_giftcard</span>
+</div>
+<h4 class="text-xl font-bold text-on-surface mb-2">Custom Reward?</h4>
+<p class="text-slate-500 text-sm mb-6">Have an idea for a sustainability reward? Submit a proposal to the CarbonZero Governance board.</p>
+<button class="text-primary font-bold text-sm uppercase tracking-widest group-hover:underline underline-offset-8 transition-all">Submit Proposal</button>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+<div class="glass-card rounded-xl p-6 flex items-center gap-6">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<span class="block text-2xl font-bold">482 kg</span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">CO2 Offset Total</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex items-center gap-6">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<span class="block text-2xl font-bold">14.2 hrs</span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">Green Time Earned</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex items-center gap-6">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div>
+<span class="block text-2xl font-bold">24 Days</span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">Active Streak</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center gap-6 bg-[#060e20] bg-gradient-to-t from-[#091328] to-transparent pt-20 pb-12 px-8">
+<div class="flex flex-col gap-2">
+<span class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400">© 2024 CarbonZero Protocol. Built for the Bio-Digital Era.</span>
+</div>
+<div class="flex gap-8">
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 text-slate-500 hover:text-emerald-400 underline-offset-4 hover:underline transition-opacity opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 text-slate-500 hover:text-emerald-400 underline-offset-4 hover:underline transition-opacity opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 text-slate-500 hover:text-emerald-400 underline-offset-4 hover:underline transition-opacity opacity-80 hover:opacity-100" href="#">Whitepaper</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs font-light text-slate-400 text-slate-500 hover:text-emerald-400 underline-offset-4 hover:underline transition-opacity opacity-80 hover:opacity-100" href="#">API</a>
+</div>
+</footer>
+</body></html>
